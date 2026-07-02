@@ -1,0 +1,205 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+     min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:linear-gradient(135deg,#120000,#3d0000,#0a0a0a) ;
+    padding: 20px;
+}
+.container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 20px;
+
+}
+.card{
+    position: relative;
+    width:min(320px,90vw);
+    max-width: 100%;
+    aspect-ratio: 3/4;
+    background: white;
+    border-radius: 25px;
+    overflow: hidden;
+    transition: .3s;
+    box-shadow:0 10px 20px rgb(0, 0, 0,.2) ;
+    border:  0.5px solid #4f0202;
+    animation: fadeup 1.5s ease;
+    
+}
+.card img{
+    width: 100%;
+    height: 100%;
+    transition: .7s;
+    object-fit: cover;
+    display: block;
+}
+.card:hover{
+    transform: translateY(-10px) scale(1.03);
+
+    box-shadow:0 0px 40px rgb(0, 0, 0) ;
+    border:  0.5px solid #000000;
+    
+}
+ .card:hover img{
+    transform: scale(1.5);
+}
+.card video{
+    transition: .7s;
+}
+.card:hover video{
+    transform: scale(1.5);
+}
+.overly{
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+  color: white;
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,.9)0%,
+    rgba(0,0,0,.5)35%,
+    rgba(0,0,0,0)70%
+  );
+}
+.bottom{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+}
+.stats{
+    display: flex;
+    gap: 15px;
+}
+.follow-btn{
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    background: linear-gradient(135deg,#444,#0000);
+    color: black;
+    cursor: pointer;
+    font-weight: bold;
+    transition: .3s;
+    text-decoration: none;
+}
+.follow-btn:hover{
+   background: linear-gradient(135deg,#e90a0a,#7d151500);
+   transform: scale(1.1);
+    
+}
+.card video{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.overly h2{
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+.overly p{
+    font-size: 15px;
+    opacity:.85 ;
+    line-height: 1.5;
+}
+.stats span{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: bold;
+}
+@keyframes fadeup {
+    from{
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.open-btn-box{
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+.open-btn{
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(123deg,#ff4d4d,#990000);
+    transition: .3s;
+    box-shadow: 0 5px 20px rgba(255,0,0,.6);
+}
+.open-btn:hover{
+    transform: scale(1.08);
+    box-shadow: 0 0 25px rgba(255,0,0,.6);
+}
+.page-title {
+    text-align: center;
+    color: #ffffff;
+    font-size: clamp(28px, 5vw, 55px);
+    font-weight: 900;
+    margin-bottom: 30px;
+    margin-top: -80px;
+    margin-top: -80px;
+    margin-top: 20px;
+    text-shadow: 
+        0 0 20px rgba(255, 255, 255, 0.6),
+        0 0 40px rgba(255, 255, 255, 0.4);
+    letter-spacing: 3px;
+    padding: 0 15px;
+    width: 100%;
+    border: 2px solid rgb(74, 1, 1);
+border-radius: 20px;
+padding: 20px 40px;
+background: rgba(0, 0, 0, 0.05);
+backdrop-filter: blur(10px);
+box-shadow: 0 0 30px rgb(50, 15, 24);
+animation: borderGlow 2s ease-in-out infinite;
+}
+
+
+@media (max-width: 768px) {
+    .page-title {
+        font-size: clamp(20px, 5vw, 32px);
+        margin-bottom: 20px;
+        margin-top: 15px;
+        letter-spacing: 2px;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-title {
+        font-size: clamp(16px, 4.5vw, 24px);
+        margin-bottom: 15px;
+        margin-top: 10px;
+        letter-spacing: 1px;
+        padding: 0 10px;
+    }
+}
+@keyframes borderGlow {
+    0%, 100% {
+        border-color: rgba(98, 3, 3, 0.3);
+        box-shadow: 0 0 20px rgba(255, 77, 166, 0.1);
+    }
+    50% {
+        border-color: rgba(146, 2, 2, 0.9);
+        box-shadow: 0 0 50px rgba(255, 0, 0, 0.4);
+    }
+}
